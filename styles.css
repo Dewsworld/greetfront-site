@@ -100,7 +100,9 @@ code,.mono{font-family:var(--font-mono);font-feature-settings:"tnum"}
 .nav__panel ul{display:grid}
 .nav__panel a.nav__item{display:flex;padding:0}
 .nav__panel .row-actions{margin-top:var(--s-4)}
-@media (min-width:1024px){.nav__links,.nav__cta{display:flex}.nav__toggle{display:none}.nav__panel,.nav__panel.is-open{display:none}.nav__bar{gap:var(--s-5)}}
+/* 1080, not 1024: with six header links (Blog added 2026-12-22) the bar needs about 1040px before anything wraps. */
+@media (min-width:1080px){.nav__links,.nav__cta{display:flex}.nav__toggle{display:none}.nav__panel,.nav__panel.is-open{display:none}.nav__bar{gap:var(--s-5)}}
+.nav__links a,.nav__cta a{white-space:nowrap}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:44px;padding:12px 20px;border-radius:12px;border:1px solid transparent;font-weight:650;font-size:.97rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out,transform .16s ease-out,box-shadow .16s ease-out}
@@ -349,6 +351,11 @@ a.pill--neutral:hover{color:var(--brand-ink)}
 .prose ul li{position:relative;padding-left:var(--s-5)}
 .prose ul li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
 .prose .table-wrap{max-width:none}
+.prose blockquote:not(.spoken){border-left:3px solid var(--line-strong);padding:var(--s-2) 0 var(--s-2) var(--s-4)}
+.prose blockquote:not(.spoken)>*+*{margin-top:var(--s-2)}
+.prose ol{display:grid;gap:var(--s-2);list-style:decimal;padding-left:var(--s-5)}
+.prose ol li{padding-left:var(--s-1)}
+.prose ol li::marker{font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--fg-2)}
 .profile{scroll-margin-top:80px}
 .profile+.profile{margin-top:var(--s-9)}
 .profile h2{margin:var(--s-2) 0 var(--s-3)}
