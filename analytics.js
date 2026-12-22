@@ -11,7 +11,8 @@
     "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"];
   var host = location.hostname;
   if (host !== "greetfront.com" && host !== "www.greetfront.com") return;
-  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;  // older browsers: other homes, "yes"
+  if (dnt === "1" || dnt === "yes" || navigator.globalPrivacyControl) return;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -30,12 +31,12 @@
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
-    var href = a.getAttribute("href");
-    if (href.indexOf("mailto:") === 0) {
+    var href = a.getAttribute("href"), scheme = href.slice(0, 7).toLowerCase();
+    if (scheme === "mailto:") {
       var label = "none";
       try { var m = /subject=[^&]*?\(([^)]*)\)/.exec(decodeURIComponent(href)); if (m) label = m[1]; } catch (err) { /* odd link: still count it */ }
       gtag("event", EVENT_EMAIL, { link_label: label });
-    } else if (href.indexOf("tel:") === 0) {
+    } else if (scheme.indexOf("tel:") === 0) {
       gtag("event", EVENT_CALL, {});
     }
   });
